@@ -69,7 +69,7 @@ const Footer = () => {
 
   const sectionStyles = css`
     width: 100%;
-    background: #0a0a0a;
+   background: black;
     color: white;
     padding: 80px 0 0;
     position: relative;

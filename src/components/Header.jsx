@@ -129,6 +129,7 @@ const Header = () => {
   `;
 
   const menuButtonStyles = css`
+
     background: none;
     border: none;
     cursor: pointer;
@@ -136,7 +137,7 @@ const Header = () => {
     color: white;
     display: flex;
     align-items: center;
-    
+
     &:hover {
       color: #dc2626;
     }
