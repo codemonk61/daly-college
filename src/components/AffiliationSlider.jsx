@@ -29,6 +29,7 @@ const breakpoints = {
 
 // Affiliations Component
 const AffiliationsSlider = () => {
+
     // Animation for sliding
     const scroll = keyframes`
     0% {
@@ -40,10 +41,10 @@ const AffiliationsSlider = () => {
   `;
 
     const containerStyles = css`
-    width: 100%;
-    background: #f9fafb;
-    padding: 60px 0;
-    overflow: hidden;
+      width: 100%;
+      background: #f9fafb;
+      padding: 60px 0;
+      overflow: hidden;
 
     ${breakpoints.tablet} {
       padding: 50px 0;
@@ -55,12 +56,12 @@ const AffiliationsSlider = () => {
   `;
 
     const titleStyles = css`
-    text-align: center;
-    font-size: 36px;
-    font-weight: 600;
-    color: #1f2937;
-    margin-bottom: 48px;
-    letter-spacing: -0.5px;
+      text-align: center;
+      font-size: 36px;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 48px;
+      letter-spacing: -0.5px;
 
     ${breakpoints.tablet} {
       font-size: 32px;
@@ -77,7 +78,7 @@ const AffiliationsSlider = () => {
     overflow: hidden;
     position: relative;
     width: 100%;
-    
+
     &::before,
     &::after {
       content: '';
@@ -199,7 +200,6 @@ const AffiliationsSlider = () => {
                             </div>
                         ))}
                     </div>
-
                     {/* Duplicate set for seamless loop */}
                     <div css={logoContainerStyles}>
                         {logos.map((logo) => (

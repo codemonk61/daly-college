@@ -1,24 +1,6 @@
-import { css, keyframes } from '@emotion/react';
-
-
-
+import { css } from '@emotion/react';
 import { useState, useRef } from 'react';
-import {
-    Facebook, Twitter, Instagram, Youtube, Mic ,
-    Mail,
-    Phone,
-    Menu,
-    GraduationCap,
-    FileText,
-    Users,
-    Newspaper,
-    ChevronUp,
-    MessageCircle,
-    Download,
-    BookOpen,
-    ArrowUpRight,
-    ChevronLeft, ChevronRight
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 // Breakpoints
 const breakpoints = {
@@ -31,6 +13,7 @@ const breakpoints = {
 
 // Announcements Section Component
 const AnnouncementsSection = () => {
+
   const [activeCategory, setActiveCategory] = useState('Important Notices');
   const carouselRef = useRef(null);
 
@@ -46,17 +29,17 @@ const AnnouncementsSection = () => {
   ];
 
   const categories = ['Important Notices', 'Junior School Byte', 'Academic Calendar'];
-
+  
   const scrollCarousel = (direction) => {
-    if (carouselRef.current) {
-      const scrollAmount = 350;
-      const newScrollPosition = carouselRef.current.scrollLeft + (direction === 'left' ? -scrollAmount : scrollAmount);
-      carouselRef.current.scrollTo({
-        left: newScrollPosition,
-        behavior: 'smooth'
-      });
-    }
-  };
+        if (carouselRef.current) {
+            const scrollAmount = 730;
+            carouselRef.current.scrollBy({
+                left: direction === 'left' ? -scrollAmount : scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+    };
+
 
   const sectionStyles = css`
     width: 100%;
@@ -247,11 +230,15 @@ const AnnouncementsSection = () => {
     cursor: pointer;
     transition: all 0.3s ease;
 
+    &:hover div{
+      color: white;
+    }
+
     &:hover {
       transform: translateY(-4px);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
       background: red;
-      color: white;!important
+      color: white;
     }
 
     ${breakpoints.mobile} {
@@ -260,8 +247,6 @@ const AnnouncementsSection = () => {
     }
   `;
 
-
-
   const dateContainerStyles = css`
     margin-bottom: 20px;
   `;
@@ -269,7 +254,6 @@ const AnnouncementsSection = () => {
   const monthStyles = css`
     font-size: 14px;
     font-weight: 500;
-    color: #6b7280;
     margin-bottom: 4px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -279,9 +263,8 @@ const AnnouncementsSection = () => {
   const dayStyles = css`
     font-size: 48px;
     font-weight: 700;
-    color: #dc2626;
+    color: red;
     line-height: 1;
-
 
     ${breakpoints.mobile} {
       font-size: 42px;
@@ -290,7 +273,6 @@ const AnnouncementsSection = () => {
 
   const cardTitleStyles = css`
     font-size: 15px;
-    color: #374151;
     line-height: 1.5;
     font-weight: 500;
 

@@ -1,24 +1,5 @@
-import { css, keyframes } from '@emotion/react';
+import { css } from '@emotion/react';
 
-
-
-import { useState, useRef } from 'react';
-import {
-    Facebook, Twitter, Instagram, Youtube, Mic ,
-    Mail,
-    Phone,
-    Menu,
-    GraduationCap,
-    FileText,
-    Users,
-    Newspaper,
-    ChevronUp,
-    MessageCircle,
-    Download,
-    BookOpen,
-    ArrowUpRight,
-    ChevronLeft, ChevronRight
-} from 'lucide-react';
 
 // Breakpoints
 const breakpoints = {
@@ -30,179 +11,180 @@ const breakpoints = {
 
 // Info Section Component
 const InfoSection = () => {
+
     const sectionStyles = css`
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-    width: 100%;
-    min-height: 600px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      width: 100%;
+      min-height: 600px;
 
-    ${breakpoints.tablet} {
-      grid-template-columns: 1fr;
-      min-height: auto;
-    }
+      ${breakpoints.tablet} {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
 
-    ${breakpoints.mobile} {
-      grid-template-columns: 1fr;
-      min-height: auto;
-    }
+      ${breakpoints.mobile} {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
   `;
 
     const cardStyles = css`
-    padding: 60px 40px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    text-align: center;
-    position: relative;
+      padding: 60px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      position: relative;
 
-    ${breakpoints.tablet} {
-      padding: 50px 40px;
-    }
+      ${breakpoints.tablet} {
+        padding: 50px 40px;
+      }
 
-    ${breakpoints.mobile} {
-      padding: 40px 24px;
-    }
+      ${breakpoints.mobile} {
+        padding: 40px 24px;
+      }
   `;
 
     const leftCardStyles = css`
-    ${cardStyles}
-    background: #f5f5f0;
+      ${cardStyles}
+      background: #f5f5f0;
   `;
 
     const middleCardStyles = css`
-    ${cardStyles}
-    background: #e8e4d9;
+      ${cardStyles}
+      background: #e8e4d9;
   `;
 
     const rightCardStyles = css`
-    ${cardStyles}
-    background: #f5f5f0;
+      ${cardStyles}
+      background: #f5f5f0;
   `;
 
     const cardInnerStyles = css`
-    background: white;
-    border-radius: 16px;
-    padding: 48px 40px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    width: 100%;
-    max-width: 400px;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+      background: white;
+      border-radius: 16px;
+      padding: 48px 40px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
 
-    ${breakpoints.tablet} {
-      padding: 40px 32px;
-      max-width: 600px;
-    }
+      ${breakpoints.tablet} {
+        padding: 40px 32px;
+        max-width: 600px;
+      }
 
-    ${breakpoints.mobile} {
-      padding: 32px 24px;
-      max-width: 100%;
-    }
+      ${breakpoints.mobile} {
+        padding: 32px 24px;
+        max-width: 100%;
+      }
   `;
 
     const imageStyles = css`
-    width: 200px;
-    height: 160px;
-    object-fit: cover;
-    border-radius: 12px;
-    margin-bottom: 32px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 200px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 32px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 
-    ${breakpoints.mobile} {
-      width: 180px;
-      height: 140px;
-      margin-bottom: 24px;
-    }
+      ${breakpoints.mobile} {
+        width: 180px;
+        height: 140px;
+        margin-bottom: 24px;
+      }
   `;
 
     const founderImageStyles = css`
-    width: 180px;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 12px;
-    margin-bottom: 32px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 32px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 
-    ${breakpoints.mobile} {
-      width: 160px;
-      height: 160px;
-      margin-bottom: 24px;
-    }
+      ${breakpoints.mobile} {
+        width: 160px;
+        height: 160px;
+        margin-bottom: 24px;
+      }
   `;
 
     const titleStyles = css`
-    font-size: 28px;
-    font-weight: 600;
-    color: #1f2937;
-    margin-bottom: 24px;
-    letter-spacing: -0.5px;
+      font-size: 28px;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
 
-    ${breakpoints.tablet} {
-      font-size: 26px;
-    }
+      ${breakpoints.tablet} {
+        font-size: 26px;
+      }
 
-    ${breakpoints.mobile} {
-      font-size: 24px;
-      margin-bottom: 20px;
-    }
+      ${breakpoints.mobile} {
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
   `;
 
     const paragraphStyles = css`
-    font-size: 15px;
-    line-height: 1.8;
-    color: #4b5563;
-    margin-bottom: 20px;
+      font-size: 15px;
+      line-height: 1.8;
+      color: #4b5563;
+      margin-bottom: 20px;
 
-    ${breakpoints.mobile} {
-      font-size: 14px;
-      line-height: 1.7;
-      margin-bottom: 16px;
-    }
+      ${breakpoints.mobile} {
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 16px;
+      }
   `;
 
     const statLabelStyles = css`
-    font-size: 14px;
-    color: #6b7280;
-    margin-bottom: 8px;
-    text-transform: capitalize;
-    letter-spacing: 0.5px;
+      font-size: 14px;
+      color: #6b7280;
+      margin-bottom: 8px;
+      text-transform: capitalize;
+      letter-spacing: 0.5px;
 
-    ${breakpoints.mobile} {
-      font-size: 13px;
-    }
+      ${breakpoints.mobile} {
+        font-size: 13px;
+      }
   `;
 
     const statValueStyles = css`
-    font-size: 48px;
-    font-weight: 700;
-    color: #1f2937;
-    margin-bottom: 40px;
-    letter-spacing: -1px;
+      font-size: 48px;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 40px;
+      letter-spacing: -1px;
 
-    ${breakpoints.tablet} {
-      font-size: 44px;
-      margin-bottom: 36px;
-    }
+      ${breakpoints.tablet} {
+        font-size: 44px;
+        margin-bottom: 36px;
+      }
 
-    ${breakpoints.mobile} {
-      font-size: 40px;
-      margin-bottom: 32px;
-    }
+      ${breakpoints.mobile} {
+        font-size: 40px;
+        margin-bottom: 32px;
+      }
   `;
 
     const dividerStyles = css`
-    width: 60px;
-    height: 2px;
-    background: #d1d5db;
-    margin: 20px 0;
+      width: 60px;
+      height: 2px;
+      background: #d1d5db;
+      margin: 20px 0;
 
-    ${breakpoints.mobile} {
-      margin: 16px 0;
-    }
+      ${breakpoints.mobile} {
+        margin: 16px 0;
+      }
   `;
 
     return (

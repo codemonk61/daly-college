@@ -1,14 +1,6 @@
 import { css } from '@emotion/react';
 
-
-
-import {
-   
-    Newspaper,
-    Download,
-    BookOpen,
-    ArrowUpRight,
-} from 'lucide-react';
+import { Newspaper, Download, BookOpen, ArrowUpRight} from 'lucide-react';
 
 // Breakpoints
 const breakpoints = {
@@ -17,9 +9,9 @@ const breakpoints = {
     laptop: '@media (min-width: 1025px)'
 };
 
-
 // Publications Section Component
 const PublicationsSection = () => {
+
   const sectionStyles = css`
     width: 100%;
     max-width: 100vw;
@@ -29,26 +21,7 @@ const PublicationsSection = () => {
     overflow-x: hidden;
     box-sizing: border-box;
 
-    /* Diagonal pattern background */
-    &::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: 
-        repeating-linear-gradient(
-          45deg,
-          transparent,
-          transparent 100px,
-          rgba(255, 255, 255, 0.02) 100px,
-          rgba(255, 255, 255, 0.02) 200px
-        );
-      pointer-events: none;
-      z-index: 0;
-    }
-
+   
     ${breakpoints.tablet} {
       padding: 70px 20px;
     }
@@ -166,35 +139,6 @@ const PublicationsSection = () => {
     pointer-events: none;
   `;
 
-  const redOverlayStyles = css`
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(220, 38, 38, 0.92);
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    pointer-events: none;
-
-    ${cardStyles}:hover & {
-      opacity: 1;
-    }
-  `;
-
-  const arrowIconStyles = css`
-    color: white;
-    transition: transform 0.4s ease;
-
-    ${cardStyles}:hover & {
-      transform: rotate(45deg) scale(1.2);
-    }
-  `;
-
   const cardContentStyles = css`
     position: absolute;
     bottom: 0;
@@ -263,9 +207,7 @@ const PublicationsSection = () => {
               css={cardImageStyles}
             />
             <div css={overlayStyles}></div>
-            <div css={redOverlayStyles}>
-              <ArrowUpRight size={80} css={arrowIconStyles} strokeWidth={2.5} />
-            </div>
+          
             <div css={cardContentStyles}>
               <div css={cardIconStyles}>
                 <Newspaper size={28} color="white" />
@@ -284,9 +226,7 @@ const PublicationsSection = () => {
               css={cardImageStyles}
             />
             <div css={overlayStyles}></div>
-            <div css={redOverlayStyles}>
-              <ArrowUpRight size={80} css={arrowIconStyles} strokeWidth={2.5} />
-            </div>
+          
             <div css={cardContentStyles}>
               <div css={cardIconStyles}>
                 <Download size={28} color="white" />
@@ -305,9 +245,7 @@ const PublicationsSection = () => {
               css={cardImageStyles}
             />
             <div css={overlayStyles}></div>
-            <div css={redOverlayStyles}>
-              <ArrowUpRight size={80} css={arrowIconStyles} strokeWidth={2.5} />
-            </div>
+            
             <div css={cardContentStyles}>
               <div css={cardIconStyles}>
                 <BookOpen size={28} color="white" />

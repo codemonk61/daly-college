@@ -2,23 +2,8 @@ import { css, keyframes } from '@emotion/react';
 
 
 
-import { useState, useRef } from 'react';
-import {
-    Facebook, Twitter, Instagram, Youtube, Mic ,
-    Mail,
-    Phone,
-    Menu,
-    GraduationCap,
-    FileText,
-    Users,
-    Newspaper,
-    ChevronUp,
-    MessageCircle,
-    Download,
-    BookOpen,
-    ArrowUpRight,
-    ChevronLeft, ChevronRight
-} from 'lucide-react';
+import { useState, } from 'react';
+import {ArrowUpRight,ChevronLeft, ChevronRight} from 'lucide-react';
 
 // Breakpoints
 const breakpoints = {
@@ -27,14 +12,10 @@ const breakpoints = {
     laptop: '@media (min-width: 1025px)'
 };
 
-
-
-
-
-
 // Campus Infrastructure Section
 const CampusInfrastructure = () => {
-  const [activeIndex, setActiveIndex] = useState(2);
+
+  const [activeIndex, setActiveIndex] = useState(1);
 
   const facilities = [
     {
@@ -70,11 +51,17 @@ const CampusInfrastructure = () => {
   ];
 
   const handlePrev = () => {
-    setActiveIndex((prev) => (prev > 0 ? prev - 1 : facilities.length - 1));
+    setActiveIndex((prev) => {
+      console.log(">>prev", prev)
+      return prev > 0 ? prev - 1 : facilities.length - 1
+    });
   };
 
   const handleNext = () => {
-    setActiveIndex((prev) => (prev < facilities.length - 1 ? prev + 1 : 0));
+    setActiveIndex((prev) => {
+      console.log(">>Next",prev)
+      return prev < facilities.length - 1 ? prev + 1 : 0
+    });
   };
 
   const sectionStyles = css`
@@ -201,6 +188,8 @@ const CampusInfrastructure = () => {
   const slideStyles = (index) => {
     const isActive = index === activeIndex;
     const distance = Math.abs(index - activeIndex);
+
+    console.log(">>",index, isActive, distance)
     
     let width = '120px';
     let height = '100%';

@@ -53,8 +53,14 @@ const FooterNav = () => {
       padding: 12px 24px;
       border-radius: 4px;
       
+   
       &:hover {
-        background: rgba(255, 255, 255, 0.1);
+        background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(210, 31, 31, 0.3) 50%,
+      rgba(217, 20, 20, 0.7) 100%
+    )
       }
 
     ${breakpoints.tablet} {
