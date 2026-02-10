@@ -1,24 +1,6 @@
-import { css, keyframes } from '@emotion/react';
+import { css } from '@emotion/react';
 
-
-
-import { useState, useRef } from 'react';
-import {
-    Facebook, Twitter, Instagram, Youtube, Mic ,
-    Mail,
-    Phone,
-    Menu,
-    GraduationCap,
-    FileText,
-    Users,
-    Newspaper,
-    ChevronUp,
-    MessageCircle,
-    Download,
-    BookOpen,
-    ArrowUpRight,
-    ChevronLeft, ChevronRight
-} from 'lucide-react';
+import {  GraduationCap, FileText} from 'lucide-react';
 import Button from './Button';
 
 // Breakpoints
@@ -47,10 +29,10 @@ const HeroSection = () => {
   `;
 
     const headingStyles = css`
-    font-size: 72px;
-    font-weight: 700;
-    margin-bottom: 16px;
-    letter-spacing: 2px;
+      font-size: 72px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
 
     ${breakpoints.tablet} {
       font-size: 56px;
@@ -64,10 +46,10 @@ const HeroSection = () => {
   `;
 
     const subheadingStyles = css`
-    font-size: 20px;
-    margin-bottom: 40px;
-    font-weight: 300;
-    letter-spacing: 1px;
+      font-size: 20px;
+      margin-bottom: 40px;
+      font-weight: 300;
+      letter-spacing: 1px;
 
     ${breakpoints.tablet} {
       font-size: 18px;
@@ -81,8 +63,8 @@ const HeroSection = () => {
   `;
 
     const buttonGroupStyles = css`
-    display: flex;
-    gap: 16px;
+      display: flex;
+      gap: 16px;
 
     ${breakpoints.mobile} {
       flex-direction: column;

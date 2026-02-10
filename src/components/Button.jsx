@@ -1,24 +1,4 @@
-import { css, keyframes } from '@emotion/react';
-
-
-
-import { useState, useRef } from 'react';
-import {
-    Facebook, Twitter, Instagram, Youtube, Mic ,
-    Mail,
-    Phone,
-    Menu,
-    GraduationCap,
-    FileText,
-    Users,
-    Newspaper,
-    ChevronUp,
-    MessageCircle,
-    Download,
-    BookOpen,
-    ArrowUpRight,
-    ChevronLeft, ChevronRight
-} from 'lucide-react';
+import { css } from '@emotion/react';
 
 // Breakpoints
 const breakpoints = {
@@ -30,19 +10,20 @@ const breakpoints = {
 
 // Button Component
 const Button = ({ children, variant = 'primary', icon, onClick }) => {
+  
     const baseStyles = css`
-    padding: 12px 24px;
-    border-radius: 4px;
-    font-weight: 500;
-    font-size: 16px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    border: 2px solid;
-    white-space: nowrap;
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-weight: 500;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 2px solid;
+      white-space: nowrap;
 
     ${breakpoints.mobile} {
       padding: 10px 18px;

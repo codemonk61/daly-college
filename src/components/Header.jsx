@@ -1,36 +1,19 @@
-import { css, keyframes } from '@emotion/react';
+import { css} from '@emotion/react';
 
-
-
-import { useState, useRef } from 'react';
-import {
-    Facebook, Twitter, Instagram, Youtube, Mic ,
-    Mail,
-    Phone,
-    Menu,
-    GraduationCap,
-    FileText,
-    Users,
-    Newspaper,
-    ChevronUp,
-    MessageCircle,
-    Download,
-    BookOpen,
-    ArrowUpRight,
-    ChevronLeft, ChevronRight
-} from 'lucide-react';
+import { Mail, Phone, Menu, GraduationCap } from 'lucide-react';
 import Button from './Button';
 
 // Breakpoints
 const breakpoints = {
-    mobile: '@media (max-width: 768px)',
-    tablet: '@media (min-width: 769px) and (max-width: 1024px)',
-    laptop: '@media (min-width: 1025px)'
+  mobile: '@media (max-width: 768px)',
+  tablet: '@media (min-width: 769px) and (max-width: 1024px)',
+  laptop: '@media (min-width: 1025px)'
 };
 
 // Header Component
 const Header = () => {
-    const headerStyles = css`
+
+  const headerStyles = css`
     position: fixed;
     top: 0;
     left: 0;
@@ -39,24 +22,24 @@ const Header = () => {
     justify-content: space-between;
     align-items: center;
     background: rgba(67, 66, 66, 0.7); /* white with transparency */
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px); /* Safari */
+    backdrop-filter: blur(10px);
+   -webkit-backdrop-filter: blur(10px); /* Safari */
     z-index: 1000;
 
   `;
 
 
 
-    const logoStyles = css`
+  const logoStyles = css`
      background: rgba(255, 255, 255, 0.95);
-    padding: 8px 12px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
+     padding: 8px 12px;
+     display: flex;
+     align-items: center;
+     gap: 12px;
      border-radius: 0px 0px 8px 0px;
       ${breakpoints.tablet} {
       padding: 16px 32px;
-       gap: 8px;
+      gap: 8px;
     }
 
     ${breakpoints.mobile} {
@@ -66,7 +49,7 @@ const Header = () => {
    
   `;
 
-    const logoImageStyles = css`
+  const logoImageStyles = css`
     width: 50px;
     height: 50px;
     background: linear-gradient(135deg, #dc2626, #991b1b);
@@ -78,12 +61,12 @@ const Header = () => {
     }
   `;
 
-    const logoTextStyles = css`
+  const logoTextStyles = css`
     display: flex;
     flex-direction: column;
   `;
 
-    const collegeNameStyles = css`
+  const collegeNameStyles = css`
     font-size: 18px;
     font-weight: 700;
     color: #dc2626;
@@ -98,7 +81,7 @@ const Header = () => {
     }
   `;
 
-    const collegeSubtextStyles = css`
+  const collegeSubtextStyles = css`
     font-size: 11px;
     color: #666;
     text-transform: uppercase;
@@ -109,7 +92,7 @@ const Header = () => {
     }
   `;
 
-    const contactInfoStyles = css`
+  const contactInfoStyles = css`
     display: flex;
     align-items: center;
     gap: 32px;
@@ -123,7 +106,7 @@ const Header = () => {
     }
   `;
 
-    const contactItemStyles = css`
+  const contactItemStyles = css`
     display: flex;
     align-items: center;
     gap: 8px;
@@ -135,7 +118,7 @@ const Header = () => {
     }
   `;
 
-    const rightSectionStyles = css`
+  const rightSectionStyles = css`
     display: flex;
     align-items: center;
     gap: 16px;
@@ -145,7 +128,7 @@ const Header = () => {
     }
   `;
 
-    const menuButtonStyles = css`
+  const menuButtonStyles = css`
     background: none;
     border: none;
     cursor: pointer;
@@ -159,47 +142,47 @@ const Header = () => {
     }
   `;
 
-    const erpButtonWrapper = css`
+  const erpButtonWrapper = css`
     ${breakpoints.mobile} {
       display: none
     }
   `;
 
-    return (
-        <header css={headerStyles}>
-            <div css={logoStyles}>
-                <div css={logoImageStyles}></div>
-                <div css={logoTextStyles}>
-                    <span css={collegeNameStyles}>DALY COLLEGE, INDORE</span>
-                    <span css={collegeSubtextStyles}>Established 1882</span>
-                </div>
-            </div>
+  return (
+    <header css={headerStyles}>
+      <div css={logoStyles}>
+        <div css={logoImageStyles}></div>
+        <div css={logoTextStyles}>
+          <span css={collegeNameStyles}>DALY COLLEGE, INDORE</span>
+          <span css={collegeSubtextStyles}>Established 1882</span>
+        </div>
+      </div>
 
-              <div css={css`display: flex; gap: 20px`}>
-            <div css={contactInfoStyles}>
-                <div css={contactItemStyles}>
-                    <Mail size={16} />
-                    <span>contact@dalycollege.org</span>
-                </div>
-                <div css={contactItemStyles}>
-                    <Phone size={16} />
-                    <span>91 (0731) 2719000</span>
-                </div>
-            </div>
+      <div css={css`display: flex; gap: 20px`}>
+        <div css={contactInfoStyles}>
+          <div css={contactItemStyles}>
+            <Mail size={16} />
+            <span>contact@dalycollege.org</span>
+          </div>
+          <div css={contactItemStyles}>
+            <Phone size={16} />
+            <span>91 (0731) 2719000</span>
+          </div>
+        </div>
 
-            <div css={rightSectionStyles}>
-                <div css={erpButtonWrapper}>
-                    <Button variant="primary" icon={<GraduationCap size={18} />}>
-                        ERP Login
-                    </Button>
-                </div>
-                <button css={menuButtonStyles}>
-                    <Menu size={24} />
-                </button>
-            </div>
-            </div>
-        </header>
-    );
+        <div css={rightSectionStyles}>
+          <div css={erpButtonWrapper}>
+            <Button variant="primary" icon={<GraduationCap size={18} />}>
+              ERP Login
+            </Button>
+          </div>
+          <button css={menuButtonStyles}>
+            <Menu size={24} />
+          </button>
+        </div>
+      </div>
+    </header>
+  );
 };
 
 export default Header

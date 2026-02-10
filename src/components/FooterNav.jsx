@@ -1,24 +1,6 @@
-import { css, keyframes } from '@emotion/react';
+import { css } from '@emotion/react';
 
-
-
-import { useState, useRef } from 'react';
-import {
-    Facebook, Twitter, Instagram, Youtube, Mic ,
-    Mail,
-    Phone,
-    Menu,
-    GraduationCap,
-    FileText,
-    Users,
-    Newspaper,
-    ChevronUp,
-    MessageCircle,
-    Download,
-    BookOpen,
-    ArrowUpRight,
-    ChevronLeft, ChevronRight
-} from 'lucide-react';
+import {GraduationCap, Users, Newspaper} from 'lucide-react';
 
 // Breakpoints
 const breakpoints = {
@@ -30,17 +12,18 @@ const breakpoints = {
 
 // Footer Navigation Component
 const FooterNav = () => {
+
     const footerStyles = css`
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: rgba(0, 0, 0, 0.8);
-    backdrop-filter: blur(10px);
-    padding: 24px 48px;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+      padding: 24px 48px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
 
     ${breakpoints.tablet} {
       padding: 20px 24px;
@@ -48,31 +31,31 @@ const FooterNav = () => {
     }
 
     ${breakpoints.mobile} {
-      padding: 16px 12px;
-      overflow-x: auto;
-      justify-content: flex-start;
-      gap: 8px;
-      -webkit-overflow-scrolling: touch;
-      
-      &::-webkit-scrollbar {
-        display: none;
-      }
+        padding: 16px 12px;
+        overflow-x: auto;
+        justify-content: flex-start;
+        gap: 8px;
+        -webkit-overflow-scrolling: touch;
+        
+        &::-webkit-scrollbar {
+          display: none;
+        }
     }
   `;
 
     const navItemStyles = css`
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: white;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    padding: 12px 24px;
-    border-radius: 4px;
-    
-    &:hover {
-      background: rgba(255, 255, 255, 0.1);
-    }
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      padding: 12px 24px;
+      border-radius: 4px;
+      
+      &:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
 
     ${breakpoints.tablet} {
       padding: 10px 16px;

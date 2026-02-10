@@ -3,6 +3,7 @@ import { css, keyframes } from '@emotion/react';
 
 
 import { useState, useRef } from 'react';
+
 import {
     Facebook, Twitter, Instagram, Youtube, Mic ,
     Mail,
@@ -28,60 +29,61 @@ const breakpoints = {
 };
 
 
-
 // Floating Buttons
 const FloatingButtons = () => {
+
     const scrollToTopStyles = css`
     position: fixed;
     bottom: 120px;
     right: 40px;
-    background: rgba(255, 255, 255, 0.9);
-    border: none;
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
-    width: 48px;
-    height: 48px;
+    background: #4b5563;
+    border: none;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+
     &:hover {
-      background: white;
+      background: #6b7280;
       transform: translateY(-4px);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
     }
 
     ${breakpoints.mobile} {
       bottom: 100px;
       right: 20px;
-      width: 40px;
-      height: 40px;
+      width: 48px;
+      height: 48px;
     }
   `;
 
-    const tapToAskStyles = css`
+  const tapToAskStyles = css`
     position: fixed;
     bottom: 40px;
     right: 40px;
-    background: linear-gradient(135deg, #dc2626, #991b1b);
-    color: white;
-    border: none;
-    border-radius: 50%;
     width: 64px;
     height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border: none;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
-    
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+
     &:hover {
       transform: scale(1.1);
-      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.5);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
     }
 
     ${breakpoints.mobile} {
@@ -92,29 +94,43 @@ const FloatingButtons = () => {
     }
   `;
 
-    const tapTextStyles = css`
-    font-size: 9px;
-    margin-top: 2px;
+   const tapTextStyles = css`
+    font-size: 8px;
+    color: white;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-
-    ${breakpoints.mobile} {
-      font-size: 8px;
-    }
+    margin-top: 2px;
   `;
 
-    return (
-        <>
-            <button css={scrollToTopStyles}>
+   const handleScrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  };
+
+  return (
+    <>
+      {/* <button css={scrollToTopStyles}>
                 <ChevronUp size={24} color="#374151" />
             </button>
 
             <button css={tapToAskStyles}>
                 <MessageCircle size={24} />
                 <span css={tapTextStyles}>Tap to Ask</span>
-            </button>
-        </>
-    );
+            </button> */}
+
+      {/* Floating Buttons */}
+      <button css={scrollToTopStyles} onClick={handleScrollToTop}>
+        <ChevronUp size={24} color="white" />
+      </button>
+
+      <button css={tapToAskStyles}>
+        <Mic size={24} color="white" />
+        <span css={tapTextStyles}>TAP TO ASK</span>
+      </button>
+    </>
+  );
 };
 
 export default FloatingButtons
