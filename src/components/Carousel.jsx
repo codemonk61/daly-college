@@ -4,16 +4,18 @@ import { css, keyframes } from '@emotion/react';
 import { useState, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-const Carousel = ({ children, categories, prevClick, nextClick, navigatorPosition, title, desc, cta, carouselRef }) => {
+const Carousel = ({ children, categories, prevClick, nextClick, navigatorPosition, title, desc, cta, carouselRef, initialActive="" }) => {
 
-    // Breakpoints
-    const breakpoints = {
-        mobile: '@media (max-width: 768px)',
-        tablet: '@media (min-width: 769px) and (max-width: 1024px)',
-        laptop: '@media (min-width: 1025px)'
-    };
+  const [activeCategory, setActiveCategory] = useState(initialActive);
 
-    const sectionStyles = css`
+  // Breakpoints
+  const breakpoints = {
+    mobile: '@media (max-width: 768px)',
+    tablet: '@media (min-width: 769px) and (max-width: 1024px)',
+    laptop: '@media (min-width: 1025px)'
+  };
+
+  const sectionStyles = css`
         width: 100%;
         max-width: 100vw;
         background: #fafafa;
@@ -30,13 +32,13 @@ const Carousel = ({ children, categories, prevClick, nextClick, navigatorPositio
         }
       `;
 
-    const containerStyles = css`
+  const containerStyles = css`
     max-width: 1600px;
     margin: 0 auto;
     width: 100%;
   `;
 
-    const headerStyles = css`
+  const headerStyles = css`
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -49,11 +51,11 @@ const Carousel = ({ children, categories, prevClick, nextClick, navigatorPositio
     }
   `;
 
-    const titleSectionStyles = css`
+  const titleSectionStyles = css`
     flex: 1;
   `;
 
-    const titleStyles = css`
+  const titleStyles = css`
     font-size: 56px;
     font-weight: 700;
     color: #1f2937;
@@ -69,7 +71,7 @@ const Carousel = ({ children, categories, prevClick, nextClick, navigatorPositio
     }
   `;
 
-    const subtitleStyles = css`
+  const subtitleStyles = css`
     font-size: 16px;
     color: #6b7280;
     line-height: 1.6;
@@ -79,7 +81,7 @@ const Carousel = ({ children, categories, prevClick, nextClick, navigatorPositio
     }
   `;
 
-    const navigationButtonsStyles = css`
+  const navigationButtonsStyles = css`
     display: flex;
     gap: 12px;
 
@@ -89,7 +91,7 @@ const Carousel = ({ children, categories, prevClick, nextClick, navigatorPositio
     }
   `;
 
-    const navButtonStyles = css`
+  const navButtonStyles = css`
     width: 48px;
     height: 48px;
     border-radius: 50%;
@@ -111,7 +113,7 @@ const Carousel = ({ children, categories, prevClick, nextClick, navigatorPositio
     }
   `;
 
-    const carouselWrapperStyles = css`
+  const carouselWrapperStyles = css`
     margin-bottom: 50px;
     overflow: hidden;
 
@@ -120,7 +122,7 @@ const Carousel = ({ children, categories, prevClick, nextClick, navigatorPositio
     }
   `;
 
-    const carouselStyles = css`
+  const carouselStyles = css`
     display: flex;
     gap: 24px;
     overflow-x: auto;
@@ -138,12 +140,12 @@ const Carousel = ({ children, categories, prevClick, nextClick, navigatorPositio
     }
   `;
 
-    const viewAllContainerStyles = css`
+  const viewAllContainerStyles = css`
     display: flex;
     justify-content: center;
   `;
 
-    const viewAllButtonStyles = css`
+  const viewAllButtonStyles = css`
     padding: 16px 48px;
     background: #dc2626;
     color: white;
@@ -171,40 +173,103 @@ const Carousel = ({ children, categories, prevClick, nextClick, navigatorPositio
     }
   `;
 
+  
+    const categoriesStyles = css`
+      display: flex;
+      gap: 12px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+  
+      ${breakpoints.mobile} {
+        margin-bottom: 32px;
+        gap: 8px;
+      }
+    `;
+  
+    const categoryButtonStyles = css`
+      padding: 12px 24px;
+      border-radius: 50px;
+      border: 1px solid #e5e7eb;
+      background: white;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+  
+      &:hover {
+        border-color: #d1d5db;
+        background: #f9fafb;
+      }
+  
+      ${breakpoints.mobile} {
+        padding: 10px 20px;
+        font-size: 14px;
+      }
+    `;
+  
+    const activeCategoryStyles = css`
+      background: #1f2937;
+      color: white;
+      border-color: #1f2937;
+  
+      &:hover {
+        background: #374151;
+        border-color: #374151;
+      }
+    `;
 
-    return (
-        <section css={sectionStyles}>
-            <div css={containerStyles}>
-                <div css={headerStyles}>
-                    <div css={titleSectionStyles}>
-                        <h2 css={titleStyles}>{title}</h2>
-                        <p css={subtitleStyles}>
-                            {desc}
-                        </p>
-                    </div>
-                    <div css={navigationButtonsStyles}>
-                        <button css={navButtonStyles} onClick={() => prevClick('left')}>
-                            <ChevronLeft size={24} color="#374151" />
-                        </button>
-                        <button css={navButtonStyles} onClick={() => nextClick('right')}>
-                            <ChevronRight size={24} color="#374151" />
-                        </button>
-                    </div>
-                </div>
 
-                <div css={carouselWrapperStyles}>
-                    <div css={carouselStyles} ref={carouselRef}>
-                        {children}
-                    </div>
-                </div>
-            </div>
+  return (
+    <section css={sectionStyles}>
+      <div css={containerStyles}>
+        <div css={headerStyles}>
+          <div css={titleSectionStyles}>
+            <h2 css={titleStyles}>{title}</h2>
+            <p css={subtitleStyles}>
+              {desc}
+            </p>
+          </div>
+          <div css={navigationButtonsStyles}>
+            <button css={navButtonStyles} onClick={() => prevClick('left')}>
+              <ChevronLeft size={24} color="#374151" />
+            </button>
+            <button css={navButtonStyles} onClick={() => nextClick('right')}>
+              <ChevronRight size={24} color="#374151" />
+            </button>
+          </div>
+        </div>
+        
 
-            <div css={viewAllContainerStyles}>
-                <button css={viewAllButtonStyles}>{cta}</button>
-            </div>
+        {
+          categories.length ?
+          <div css={categoriesStyles}>
+            {categories.map((category) => (
+              <button
+                key={category}
+                css={[categoryButtonStyles, activeCategory === category && activeCategoryStyles]}
+                onClick={() => setActiveCategory(category)}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+          :<></>
+        }
 
-        </section >
-    )
+        <div css={carouselWrapperStyles}>
+          <div css={carouselStyles} ref={carouselRef}>
+            {children}
+          </div>
+        </div>
+      </div>
+
+      <div css={viewAllContainerStyles}>
+        <button css={viewAllButtonStyles}>{cta}</button>
+      </div>
+
+    </section >
+  )
 }
 
 export default Carousel
